@@ -14,17 +14,16 @@ import java.time.LocalDateTime;
 @RequestMapping("/health")
 public class HealthController {
 
-   public final HealthService  healthService;
+    public final HealthService healthService;
 
     public HealthController(HealthService healthService) {
         this.healthService = healthService;
-
     }
 
     @GetMapping
     public ResponseEntity<HealthResponse> health() {
-      String dbStatus = healthService.getHealth();
-        return ResponseEntity.ok(new HealthResponse("UP",dbStatus, LocalDateTime.now()));
-
+        String dbStatus = healthService.getHealth();
+        return ResponseEntity.ok(
+                new HealthResponse("UP", dbStatus, LocalDateTime.now()));
     }
 }
